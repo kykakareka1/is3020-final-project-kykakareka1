@@ -23,7 +23,7 @@ Functions are used to organize the different features, such as adding, viewing, 
 
 ## Data Files
 
-When an assignment is saved, its under a CSV file and each one is stored with five fields:
+When an assignment is saved, it's under a CSV file and each one is stored with five fields:
 1. Name: The name of the assignment
 2. Course: The class or course associated with the assignments
 3. Due Date: The deadline for completing the assignment

@@ -8,7 +8,6 @@ assignments = []
 FILE_NAME = "assignments.csv"
 
 def load_assignments():
-    """Load previously assignments from csv file"""
     global assignments
     if os.path.exists(FILE_NAME):
         with open(FILE_NAME, "r", newline='') as file:
@@ -17,7 +16,6 @@ def load_assignments():
 
 # Save assignments to CSV file
 def save_assignments():
-    """Save assignments to csv file"""
     with open(FILE_NAME, "w", newline='') as file:
         fieldnames = ["name", "course", "due_date", "priority", "status"]
         writer = csv.DictWriter(file, fieldnames=fieldnames)
@@ -26,7 +24,6 @@ def save_assignments():
 
 # Add a new assignment
 def add_assignment():
-    """Allow users to enter and save a new assignment."""
     print("\n --- Add Assignment ---")
     name = input("Assignment name: ")
     course = input("Course name: ")
@@ -58,7 +55,6 @@ def add_assignment():
 
 # View all assignments
 def view_assignments():
-    """Display all assignments"""
     print("\n --- View Assignments ---")
 
     if not assignments:
@@ -74,7 +70,6 @@ def view_assignments():
 
 # Mark an assignment as complete
 def mark_complete():
-    """Change the status of assignments to Complete"""
     view_assignments()
 
     try:
@@ -92,7 +87,6 @@ def mark_complete():
 
 # View upcoming deadlines
 def upcoming_deadlines():
-    """Display upcoming deadlines ordered by their due dates"""
     print("\n--- Upcoming Deadlines ---")
 
     today = datetime.today().date()
@@ -118,7 +112,6 @@ def upcoming_deadlines():
 
 # Delete an assignment
 def delete_assignment():
-    """Remove a assignment from the assignments list"""
     view_assignments()
 
     try:
@@ -135,7 +128,6 @@ def delete_assignment():
 
 # Search assignments
 def search_assignments():
-    """Search for assignments using an assignment name or course."""
     search = input("\nEnter assignment name or course: ").lower()
 
     found = False
@@ -157,7 +149,6 @@ def search_assignments():
 
 # Change assignment priority
 def set_priority():
-    """Allow users to chnage the priority of an assignment."""
     view_assignments()
     try:
         number = int(input("\nEnter assignment number to set priority: "))
@@ -177,7 +168,6 @@ def set_priority():
 
 # Main application menu
 def main():
-    """Run the main menu and manage user selections."""
     load_assignments()
     while True:
         print("\n================================")
